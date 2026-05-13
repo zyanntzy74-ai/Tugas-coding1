@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>The Personality Color</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 60px;
+      transition: all 1s ease;
+      background: #f0f0f0;
+      overflow: hidden;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 10px;
+      font-size: 40px;
+    }
+
+    p {
+      color: #555;
+      font-size: 18px;
+    }
+
+    input {
+      padding: 14px;
+      font-size: 18px;
+      border: 2px solid #333;
+      border-radius: 14px;
+      margin-top: 20px;
+      outline: none;
+      width: 250px;
+      text-align: center;
+    }
+
+    /* emoji */
+    #emoji {
+      font-size: 120px;
+      margin-top: 40px;
+      transition: all 0.5s ease;
+    }
+
+    /* text mood */
+    #moodText {
+      font-size: 28px;
+      margin-top: 10px;
+      font-weight: bold;
+      color: white;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+    }
+
+    /* wave animation */
+    #wave {
+      position: fixed;
+      bottom: -50px;
+      left: 0;
+      width: 200%;
+      height: 200px;
+      background: rgba(255,255,255,0.4);
+      border-radius: 100%;
+      animation: waveMove 6s infinite linear;
+      display: none;
+    }
+
+    @keyframes waveMove {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* shake animation */
+    .shake {
+      animation: shake 0.5s infinite;
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(-5px); }
+      25% { transform: translateX(5px); }
+      50% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+      100% { transform: translateX(0); }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <h1>🌈 The Personality Color</h1>
+  <p>Ketik perasaan kamu hari ini:</p>
+
+  <input type="text" id="feeling" placeholder="marah / tenang">
+
+  <div id="emoji">🙂</div>
+  <div id="moodText"></div>
+
+  <div id="wave"></div>
+
+  <script>
+    const input = document.getElementById("feeling");
+    const wave = document.getElementById("wave");
+    const emoji = document.getElementById("emoji");
+    const moodText = document.getElementById("moodText");
+
+    input.addEventListener("keyup", function () {
+
+      const value = input.value.toLowerCase().trim();
+
+      // MARAH
+      if (value === "marah") {
+
+        document.body.style.background =
+          "linear-gradient(135deg, #ff758f, #ff1744, #ffb3c1)";
+
+        emoji.innerHTML = "😡";
+        moodText.innerHTML = "Kamu lagi marahhh 🔥";
+
+        emoji.classList.add("shake");
+
+        wave.style.display = "none";
+
+      }
+
+      // TENANG
+      else if (value === "tenang") {
+
+        document.body.style.background =
+          "linear-gradient(135deg, #a8dadc, #74c0fc, #caf0f8)";
+
+        emoji.innerHTML = "😌";
+        moodText.innerHTML = "Kamu lagi tenang 🌊";
+
+        emoji.classList.remove("shake");
+
+        wave.style.display = "block";
+
+      }
+
+      // BAHAGIA
+      else if (value === "bahagia") {
+
+        document.body.style.background =
+          "linear-gradient(135deg, #ffd166, #ffb703, #fff3b0)";
+
+        emoji.innerHTML = "😆";
+        moodText.innerHTML = "Bahagia banget yaa ✨";
+
+        emoji.classList.remove("shake");
+
+        wave.style.display = "none";
+
+      }
+
+      // SEDIH
+      else if (value === "sedih") {
+
+        document.body.style.background =
+          "linear-gradient(135deg, #6c757d, #495057, #adb5bd)";
+
+        emoji.innerHTML = "😢";
+        moodText.innerHTML = "Jangan sedih terus 🫂";
+
+        emoji.classList.remove("shake");
+
+        wave.style.display = "none";
+
+      }
+
+      // DEFAULT
+      else {
+
+        document.body.style.background = "#f0f0f0";
+
+        emoji.innerHTML = "🙂";
+        moodText.innerHTML = "";
+
+        emoji.classList.remove("shake");
+
+        wave.style.display = "none";
+      }
+
+    });
+  </script>
+
+</body>
